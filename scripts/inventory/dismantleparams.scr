@@ -1,0 +1,12 @@
+sub main()
+{
+	// AlteredBeast - all were 1.4
+	RarityHoldTime("White", 0.2);
+	RarityHoldTime("Green", 0.2);
+	RarityHoldTime("Blue", 0.2);
+	RarityHoldTime("Violet", 0.2);
+	RarityHoldTime("Orange", 1.0);
+	RarityHoldTime("Limited", 1.0);
+	RarityHoldTime("Platinum", 1.0);
+	RarityHoldTime("Exotic", 1.0);
+}

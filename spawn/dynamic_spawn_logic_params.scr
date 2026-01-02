@@ -1,0 +1,34 @@
+import "common_dynamic_spawn_logic_params.def"
+
+sub main()
+{
+    use CommonParams();
+    
+    // MODIFIED: Transition to night is now nearly instantaneous.
+    Param("DayToNightTransitionCurveExponent", "0.01");
+    Param("NightToDayTransitionCurveExponent", "1.0");
+    Param("TransitionMode", "Percentage");
+    Param("PercentageOfInitPointsUsed", "100.0");
+    Param("DayNightTransitionPool", "Day_Night_Transition");
+    
+    Param("TransitionExcludedPointTags", "roof_init_vent_shaft");
+    Param("TransitionExcludedPointTags", "roof_init_flap");
+    Param("TransitionExcludedPointTags", "corruptor");
+
+    Param("DecreaseCrowdAIDensityDuringNightDayTransition", "true");
+    Param("CrowdAIPresetsAllowedDuringNightDayTransition", "Biter");
+    Param("CrowdAIAnimMorphPreset", "biter");
+    
+    // MODIFIED: Distances between special infected are now near-zero. Expect constant special infected hordes.
+    Param("AverageDistanceBetweenSpecialPreset", "15.0");
+    Param("MinimalDistanceBetweenSpecialPreset", "3.0");
+    Param("SpecialPresetTag", ""); //VolatileSpecial
+
+    // MODIFIED: Increased spawn check distance to match the larger spawn bubble.
+    Param("SpawnConditionCheckMaxDistance", "200.0");
+
+    // MODIFIED: Increased spawn tickets to process more spawn requests simultaneously.
+    Param("SpawnConditionCheckMaxTicketsCount", "300");
+    Param("AIDensityIgnoreDefault", "true");
+    Param("UseCustomDistributionForAIPresets", "true");
+}

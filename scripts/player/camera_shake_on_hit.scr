@@ -1,0 +1,24 @@
+
+sub main()
+{
+	// AlteredBeast - disabling out all this. 
+	HitSettings()
+	{// Left Hit is changing to -value: CamPos 1st, YawPitchRoll 1st and 3rd
+		//Duration(0.5);
+		//FadeIn(0.05);
+		//FadeOut(0.4);
+		//Frequency(15); // how many times a second should amplitude change ie. with duration = 0.5 and frequency set to 4 - amplitude will chnge 2 times -there is 10% randomisation in code
+		// frequency influances CamPosiion / YawPitchRoll
+		//CamPosition(0.1, 0.1, 0.1); // in centimeters 1st - left / Right 2nd up / down 3rd forward / backward clamped to 10 cm from code
+		//YawPitchRoll(0.12, 0.12, 0.12); // in angles 1st horz left / right 2nd vert up / down 3rd rot left / right clamped to 15 degreses from code
+		//PowerAttackHitFactor(4.0); // works on CamPosition, YawPitchRoll
+		//PowerAttackFreqencyFactor(1.1); // works on Frequncy
+	}
+	
+	SequenceSetting()
+	{
+		HitValue(0.0); // AlteredBeast - was 2.0 // how each hit increases the factor of HitSettings ie. for HitValue 1 1-st hit default values ( CamPosition / YawPitchRoll) 2nd hit 2.0 * times CamPosition / YawPitchRoll 3rd 2.0 * times etc.
+		MaxFactor(0.0); // AlteredBeast - was 5.0 // maximum amount that HitValue can accumulate
+		Duration(0.0); // AlteredBeast - was 2.5 // time in which HitValue goes 0.0
+	}
+}

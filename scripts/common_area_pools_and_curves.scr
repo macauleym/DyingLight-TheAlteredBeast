@@ -1,0 +1,160 @@
+!include("common_spawn_presets.scr")
+
+
+    AreaPool("NightWalkers")
+    {
+            // MODIFIED: Increased weight for more night walkers in their specific zones.
+            Preset("Night_Walker, 100")
+    }
+
+    AreaPool("Vessel")
+    {
+            // MODIFIED: Added more dangerous special infected to this pool.
+            Preset("Vessel_GasTank, 40; Goon, 30; Suicider, 30")
+    }
+
+    AreaPool("Infected_ForceFakeTarget")
+    {
+            Preset("Infected_HumanFakeTarget, 10")
+    }
+
+    AreaPool("OldTownRunning")
+    {
+            // MODIFIED: Pool now spawns primarily dangerous special infected instead of regular biters.
+            Preset("Goon, 50; Suicider, 40; Toad_Hard, 10; Stinger, 5")
+    }
+    
+    AreaPool("OldTown_hot_ground_Pool")
+    {
+        // MODIFIED: More infected for "hot ground" areas.
+        Preset("HotGround_Infected_Init, 50;HotGround_Infected_Roof_Init, 50;")
+    }
+
+    AreaPool("E3HandsOnCalm")
+    {
+            // MODIFIED: "Calm" is no longer calm.
+            Preset("Stinger, 20;Vessel_Init, 20; Goon, 30; Suicider, 30")
+    }
+
+    AreaPool("E3HandsOnAction")
+    {
+            // MODIFIED: Significantly more special infected.
+            Preset("Goon, 40; Vessel_GasTank, 30; Suicider, 20; Toad_Hard, 10")
+    }
+
+    AreaPool("E3HandsOnActionSpitter")
+    
+    {
+            // MODIFIED: More Toads and added Goons.
+            Preset("Toad_Hard, 60; Goon, 40")
+    }
+
+    AreaPool("InfectedsStorm")
+    {
+            // MODIFIED: A storm of virals.
+            Preset("Infected_HumanScream, 50;Infected_HumanInit, 50")
+    }
+
+    AreaPool("VesselStorm")
+    {
+            // MODIFIED: A storm of special infected.
+            Preset("Goon, 40; Suicider, 30; Vessel_GasTank, 20; z_Stinger, 10")
+    }
+
+
+///////////////////////////////////////////////////////////////////
+//Area Intensity curves
+// MODIFIED: All intensity values (second number in IntensityKey) have been massively increased.
+// All Wait() times have been drastically reduced to create constant, unrelenting waves.
+///////////////////////////////////////////////////////////////////
+
+AreaIntensityCurve("Const 15")
+{
+    IntensityKey(5, 300)
+    Wait(5)
+}
+
+AreaIntensityCurve("Const 50")
+{
+    IntensityKey(5, 1000)
+    Wait(5)
+}
+
+AreaIntensityCurve("Zero")
+{
+    IntensityKey(0, 0)
+ 
+    Wait(1000)
+}
+
+AreaIntensityCurve("E3 Demo Night")
+{
+    IntensityKey(15, 800)
+    Wait(10)
+    IntensityKey(15, 400)
+    Wait(5)
+}
+
+AreaIntensityCurve("Waves period[45s] inten[50]")
+{
+    IntensityKey(15, 1000)
+    IntensityKey(5, 400)
+    Wait(5)
+}
+
+AreaIntensityCurve("Waves period[60s] inten[100]")
+{
+    IntensityKey(15, 2000)
+    IntensityKey(10, 500)
+    Wait(5)
+}
+
+AreaIntensityCurve("Waves period[120s] inten[100]")
+{
+    IntensityKey(15, 2000)
+    IntensityKey(10, 500)
+    Wait(10)
+}
+
+AreaIntensityCurve("E3HandsOnCalm")
+{
+    IntensityKey(20, 100)
+    Wait(5)
+    IntensityKey(10, 500)
+    Wait(5)
+    IntensityKey(15, 100)
+    Wait(5)
+}
+
+AreaIntensityCurve("E3HandsOnAction")
+{
+  
+    IntensityKey(15, 200)
+    WaitForPlayerMove(60, 24)
+    Wait(5)
+    IntensityKey(15, 500)
+    Wait(5)
+    IntensityKey(5, 200)
+    Wait(10)
+    IntensityKey(10, 800)
+    Wait(5)
+    IntensityKey(15, 100)
+}
+
+AreaIntensityCurve("OldTown_hot_ground")
+{    
+
+    Wait(1)
+    PlaySound("infected_spawn_far_ext_00.wav")
+    Wait(1)
+    IntensityKey(5, 800)
+    Wait(5)
+    PlaySound("infected_spawn_far_ext_00.wav")
+    IntensityKey(5, 1200)
+    Wait(5)
+    IntensityKey(5, 1600)
+    Wait(5)
+    PlaySound("infected_spawn_far_ext_00.wav")
+    IntensityKey(5, 2500)
+    Wait(5)
+}

@@ -1,0 +1,888 @@
+// Densities are defined in such way that min value is exclusive and max value is inclusive
+// e.g. level Easy with number of AIs between 1 and 3 should be defined as Easy(0, 3);
+// You can also specify density in percentage, e.g. Medium("40-60%"); which means AIs will
+// be spawned in 40 to 60% of available points.
+
+export int Day = 0;
+export int Night = 1;
+
+sub ZeroDensity()
+{
+    None(0, 0);
+    RunThrough(0, 0);
+    Easy(0, 0);
+    Medium(0, 0);
+    Hard(0, 0);
+    VeryHard(0, 0);
+    OWA(0, 0);	
+    HUB(0, 0);		
+    Park(0, 0);
+    Outpost(0, 0);
+    Industrial(0, 0);
+}
+
+sub TurnOffTagForDynamicSpawner(string tag="")
+{
+    DensitiesTagged(Day, tag)
+    {
+        use ZeroDensity();
+    }
+    
+    DensitiesTagged(Night, tag)
+    {
+        use ZeroDensity();
+    }
+}
+
+sub main()
+{
+    // Non-tagged densities are defined by group size, radius and distance between
+    /*Densities(Day)
+    {
+        None(0, 0);
+		RunThrough(8, 10);
+        Easy(14, 16);
+        Medium(14, 16);
+        VeryHard(85, 90);
+		
+		OWA(4, 6);
+    }
+    
+    Densities(Night)
+    {
+        None(0, 0);
+		RunThrough(10, 12);
+        Easy(35, 40); 
+        Medium(50, 55); 
+        Hard(90, 95); 
+        VeryHard(100, 110);
+		
+		OWA(10, 12);
+    }*/
+    
+    // MODIFIED: Densities remain extreme.
+    DensitiesTagged(Day, "rooftop")
+    {
+        None(5, 10);
+		RunThrough(150, 200);
+        Easy(200, 250);
+        Medium(250, 300);
+        Hard(300, 350);
+        VeryHard(350, 450);
+		
+		OWA(200, 250);
+    }
+    
+    DensitiesTagged(Night, "rooftop")
+    {
+        // TODO: change it to work as earlier
+        None(5, 10);
+		RunThrough(200, 250);
+        Easy(250, 300);
+        Medium(300, 350);
+        Hard(350, 450);
+        VeryHard(450, 600);
+		
+		OWA(250, 300);
+    }
+	
+    // animations zombies on city
+    DensitiesTagged(Day, "init_ground") // e.g. Bangin Door.
+    {
+        None("0%");
+		RunThrough("100%");
+        Easy("100%");
+        Medium("100%");
+        Hard("100%");
+        VeryHard("100%");
+		
+		HUB("100%");
+		OWA("100%");
+		Park("100%");	
+		
+		Industrial("100%");
+        CC_Medium("100%");
+    }
+    
+    DensitiesTagged(Night, "init_ground")
+    {
+        None("100%");
+		RunThrough("100%");
+        Easy("100%");
+        Medium("100%");
+        Hard("100%");
+        VeryHard("100%");
+		
+		HUB("100%");
+		OWA("100%");
+		Park("100%");		
+		
+		Industrial("100%");
+		CC_Medium("100%");
+    }
+	
+    DensitiesTagged(Day, "init_ground_flavor") // Biter One Shot spawns in BP and won't leave it.
+    {
+        None(0, 0);
+		RunThrough(0, 0);
+        Easy(0, 0);
+        Medium(0, 0);
+        Hard(0, 0);
+        VeryHard(0, 0);
+		HUB(0, 0);
+		OWA(0, 0);
+		Park(0, 0);		
+    }
+	
+    DensitiesTagged(Night, "init_ground_flavor") // Biter One Shot spawns in BP and won't leave it.
+    {
+        None(0, 0);
+		RunThrough(0, 0);
+        Easy(0, 0);
+        Medium(0, 0);
+        Hard(0, 0);
+        VeryHard(0, 0);
+		HUB(0, 0);
+		OWA(0, 0);
+		Park(0, 0);		
+    }
+	
+    DensitiesTagged(Day, "init_ground_flavor_pinned_down") // Biter Grounded/Pinned down by something.
+    {
+        None("100%");
+		RunThrough("100%");
+        Easy("100%");
+        Medium("100%");
+        Hard("100%");
+        VeryHard("100%");
+		
+		HUB("100%");
+		OWA("100%");
+		Park("100%");		
+		
+		Industrial("100%");
+    }
+	
+    DensitiesTagged(Night, "init_ground_flavor_pinned_down") // Biter Grounded/Pinned down by something.
+    {
+        None("100%");
+		RunThrough("100%");
+        Easy("100%");
+        Medium("100%");
+        Hard("100%");
+        VeryHard("100%");
+		
+		HUB("100%");
+		OWA("100%");
+		Park("100%");	
+		
+		Industrial("100%");
+    }
+	
+    DensitiesTagged(Day, "init_ground_flavor_reach_hand") // Biter Reaching his hand mostly used in basements
+    {
+        None("100%");
+		RunThrough("100%");
+        Easy("100%");
+        Medium("100%");
+        Hard("100%");
+        VeryHard("100%");
+		
+		HUB("100%");
+		OWA("100%");
+		Park("100%");
+		
+		Industrial("100%");
+    }
+	
+    DensitiesTagged(Night, "init_ground_flavor_reach_hand") // Biter Reaching his hand mostly used in basements
+    {
+        None("100%");
+		RunThrough("100%");
+        Easy("100%");
+        Medium("100%");
+        Hard("100%");
+        VeryHard("100%");
+		
+		HUB("100%");
+		OWA("100%");
+		Park("100%");
+		
+		Industrial("100%");
+    }
+	
+    DensitiesTagged(Day, "init_ground_flavor_spiked") // Biter Barrel
+    {
+        None("100%");
+		RunThrough("100%");
+        Easy("100%");
+        Medium("100%");
+        Hard("100%");
+        VeryHard("100%");
+		
+		HUB("100%");
+		OWA("100%");
+		Park("100%");
+		
+		Industrial("100%");
+    }
+	
+    DensitiesTagged(Night, "init_ground_flavor_spiked") 
+    {
+        None("100%");
+		RunThrough("100%");
+        Easy("100%");
+        Medium("100%");
+        Hard("100%");
+        VeryHard("100%");
+		
+		HUB("100%");
+		OWA("100%");
+		Park("100%");
+		
+		Industrial("100%");
+    }
+    
+    GroupsTagged(Day, "Standing_Reach")
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }                                                      
+	
+    GroupsTagged(Night, "Standing_Reach") 
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+    
+    GroupsTagged(Day, "Jumping_Reach")
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+	
+    GroupsTagged(Night, "Jumping_Reach") 
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+    
+    GroupsTagged(Day, "Pinned_Down")
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+	
+    GroupsTagged(Night, "Pinned_Down") 
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+    
+    GroupsTagged(Day, "Breaking_Door")
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+	
+    GroupsTagged(Night, "Breaking_Door") 
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+    
+    GroupsTagged(Day, "Shamble")
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+	
+    GroupsTagged(Night, "Shamble") 
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+    
+    GroupsTagged(Day, "Lying")
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+	
+    GroupsTagged(Night, "Lying") 
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+    
+    GroupsTagged(Day, "LyingByObject") // Under Something
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+	
+    GroupsTagged(Night, "LyingByObject") // Under Something
+    {
+        Urban_Sparse()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Moderate()    { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Dense()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Urban_Packed()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Sparse()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Moderate()     { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Dense()        { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        Wild_Packed()       { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Benchmark()      { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Light()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+        CC_Density_Heavy()  { Group(10, 10); Radius(0.5, 1); DistanceBetween(12.0); DistanceBetweenAlone(5.0); }
+    }
+    
+    use TurnOffTagForDynamicSpawner(tag="init_ground_flavor");
+    use TurnOffTagForDynamicSpawner(tag="bandit_camp");
+    use TurnOffTagForDynamicSpawner(tag="corruptor");
+    use TurnOffTagForDynamicSpawner(tag="roof_init_flap");
+    use TurnOffTagForDynamicSpawner(tag="roof_init_vent_shaft");
+    use TurnOffTagForDynamicSpawner(tag="bandit_camp_door");
+	
+    /////////////////////////////////////////////////////////////
+    // Dark Zone default densities
+    // MODIFIED: Densities remain extreme to force the engine to spawn many groups.
+    /////////////////////////////////////////////////////////////
+
+	DensitiesTagged(Day, "dz_default")
+    {
+        None(0, 10, 100.0);
+		RunThrough(200, 400, 10.0);
+        Easy(400, 700, 5.0);
+		Medium(700, 1000, 2.0);
+        Hard(1000, 1400, 1.0);
+        VeryHard(1400, 2000, 1.0);
+        Industrial(700, 1000, 2.0);
+    }
+    
+    DensitiesTagged(Night, "dz_default")
+    {
+        None(0, 10, 100.0);
+		RunThrough(300, 500, 10.0);
+        Easy(500, 800, 5.0);
+		Medium(800, 1200, 2.0);
+        Hard(1200, 1600, 1.0);
+        VeryHard(1600, 2500, 1.0);
+        Industrial(800, 1200, 2.0);
+    }
+    
+	DensitiesTagged(Day, "dz_region_01")
+    {
+        None(0, 10, 100.0);
+		RunThrough(200, 400, 10.0);
+        Easy(400, 700, 5.0);
+		Medium(700, 1000, 2.0);
+        Hard(1000, 1400, 1.0);
+        VeryHard(1400, 2000, 1.0);
+        Industrial(700, 1000, 2.0);
+    }
+    
+    DensitiesTagged(Night, "dz_region_01")
+    {
+        None(0, 10, 100.0);
+		RunThrough(300, 500, 10.0);
+        Easy(500, 800, 5.0);
+		Medium(800, 1200, 2.0);
+        Hard(1200, 1600, 1.0);
+        VeryHard(1600, 2500, 1.0);
+        Industrial(800, 1200, 2.0);
+    }
+	
+	DensitiesTagged(Day, "dz_region_02")
+    {
+        None(0, 10, 100.0);
+		RunThrough(200, 400, 10.0);
+        Easy(400, 700, 5.0);
+		Medium(700, 1000, 2.0);
+        Hard(1000, 1400, 1.0);
+        VeryHard(1400, 2000, 1.0);
+        Industrial(700, 1000, 2.0);
+    }
+    
+    DensitiesTagged(Night, "dz_region_02")
+    {
+        None(0, 10, 100.0);
+		RunThrough(300, 500, 10.0);
+        Easy(500, 800, 5.0);
+		Medium(800, 1200, 2.0);
+        Hard(1200, 1600, 1.0);
+        VeryHard(1600, 2500, 1.0);
+        Industrial(800, 1200, 2.0);
+    }
+	
+	DensitiesTagged(Day, "dlc_ft_cc")
+    {
+        None(0, 10, 100.0);
+		RunThrough(200, 400, 10.0);
+        Easy(400, 700, 5.0);
+		Medium(700, 1000, 2.0);
+        Hard(1000, 1400, 1.0);
+        VeryHard(1400, 2000, 1.0);
+    }
+    
+    DensitiesTagged(Night, "dlc_ft_cc")
+    {
+        None(0, 10, 100.0);
+		RunThrough(300, 500, 10.0);
+        Easy(500, 800, 5.0);
+		Medium(800, 1200, 2.0);
+        Hard(1200, 1600, 1.0);
+        VeryHard(1600, 2500, 1.0);
+	}
+
+	DensitiesTagged(Day, "dlc_ft_sw")
+    {
+        None(0, 10, 100.0);
+		RunThrough(200, 400, 10.0);
+        Easy(400, 700, 5.0);
+		Medium(700, 1000, 2.0);
+        Hard(1000, 1400, 1.0);
+        VeryHard(1400, 2000, 1.0);
+    }
+    
+    DensitiesTagged(Night, "dlc_ft_sw")
+    {
+        None(0, 10, 100.0);
+		RunThrough(300, 500, 10.0);
+        Easy(500, 800, 5.0);
+		Medium(800, 1200, 2.0);
+        Hard(1200, 1600, 1.0);
+        VeryHard(1600, 2500, 1.0);
+    }
+
+	DensitiesTagged(Day, "dlc_ft_np")
+    {
+        None(0, 10, 100.0);
+		RunThrough(200, 400, 10.0);
+        Easy(400, 700, 5.0);
+		Medium(700, 1000, 2.0);
+        Hard(1000, 1400, 1.0);
+        VeryHard(1400, 2000, 1.0);
+    }
+    
+    DensitiesTagged(Night, "dlc_ft_np")
+    {
+        None(0, 10, 100.0);
+		RunThrough(300, 500, 10.0);
+        Easy(500, 800, 5.0);
+		Medium(800, 1200, 2.0);
+        Hard(1200, 1600, 1.0);
+        VeryHard(1600, 2500, 1.0);
+    }
+
+	DensitiesTagged(Day, "dlc_ft_in")
+    {
+        None(0, 10, 100.0);
+		RunThrough(200, 400, 10.0);
+        Easy(400, 700, 5.0);
+		Medium(700, 1000, 2.0);
+        Hard(1000, 1400, 1.0);
+        VeryHard(1400, 2000, 1.0);
+    }
+    
+    DensitiesTagged(Night, "dlc_ft_in")
+    {
+        None(0, 10, 100.0);
+		RunThrough(300, 500, 10.0);
+        Easy(500, 800, 5.0);
+		Medium(800, 1200, 2.0);
+        Hard(1200, 1600, 1.0);
+        VeryHard(1600, 2500, 1.0);
+    }
+
+	DensitiesTagged(Day, "dlc_ft_fields")
+    {
+        None(0, 10, 100.0);
+		RunThrough(200, 400, 10.0);
+        Easy(400, 700, 5.0);
+		Medium(700, 1000, 2.0);
+        Hard(1000, 1400, 1.0);
+        VeryHard(1400, 2000, 1.0);
+    }
+    
+    DensitiesTagged(Night, "dlc_ft_fields")
+    {
+        None(0, 10, 100.0);
+		RunThrough(300, 500, 10.0);
+        Easy(500, 800, 5.0);
+		Medium(800, 1200, 2.0);
+        Hard(1200, 1600, 1.0);
+        VeryHard(1600, 2500, 1.0);
+    }
+	
+    /////////////////////////////////////////////////////////////
+    // GROUPS DEFINITIONS
+	// MODIFIED: Group sizes reduced to 20-30 to create a "carpet" effect. Distances remain low.
+    /////////////////////////////////////////////////////////////
+ 
+    Groups(Day)
+    {
+        Urban_Sparse()      { Group(20, 30); Radius(4.5, 5.5); DistanceBetween(1.0); DistanceBetweenAlone(0.5); }
+        Urban_Moderate()    { Group(20, 30); Radius(4.5, 5.5); DistanceBetween(1.0); DistanceBetweenAlone(0.5); }
+        Urban_Dense()       { Group(25, 35); Radius(4.5, 5.5); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Urban_Packed()      { Group(25, 35); Radius(4.5, 5.5); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Sparse()       { Group(20, 30); Radius(4.5, 5.5); DistanceBetween(2.0); DistanceBetweenAlone(1.0); }
+        Wild_Moderate()     { Group(20, 30); Radius(4.5, 5.5); DistanceBetween(2.0); DistanceBetweenAlone(1.0); }
+        Wild_Dense()        { Group(25, 35); Radius(4.5, 5.5); DistanceBetween(1.0); DistanceBetweenAlone(0.5); }
+        Wild_Packed()       { Group(25, 35); Radius(4.5, 5.5); DistanceBetween(1.0); DistanceBetweenAlone(0.5); }
+        CC_Density_Light()  { Group(25, 35); Radius(1.0, 1.5); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        CC_Density_Heavy()  { Group(30, 40); Radius(1.0, 1.5); DistanceBetween(0.5); DistanceBetweenAlone(0.5);  }
+        CC_Benchmark()      { Group(1, 1); Radius(10.0, 11.0); DistanceBetween(20.0);  }
+		Benchmark()  { Group(20, 30); Radius(2.0, 4.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+		HUB() { Group(20, 30); Radius(2.0, 2.0); DistanceBetween(2.0); }
+		OWA() { Group(20, 30); Radius(2.0, 2.0); DistanceBetween(2.0); }
+		Park() { Group(20, 30); Radius(2.0, 2.0); DistanceBetween(2.0); }
+		Easy() { Group(15, 25); Radius(2.0, 2.0); DistanceBetween(2.0); }
+		Medium() { Group(20, 30); Radius(2.0, 2.0); DistanceBetween(1.0); }
+		Hard() { Group(25, 35); Radius(2.0, 2.0); DistanceBetween(0.5); }	
+		VeryHard() { Group(30, 40); Radius(2.0, 2.0); DistanceBetween(0.5); }	
+		RunThrough() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Flooded_1() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Flooded_2() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Flooded_3() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Outpost() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Industrial() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		CC_Medium() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		CC_Medium_Backyard() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		CC_Hard() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Swamp() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+	}
+
+    Groups(Night)
+    {
+		Urban_Sparse() { Group(25, 35); Radius(2.0, 2.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }	
+		Urban_Moderate() { Group(25, 35); Radius(2.0, 2.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }	
+		Urban_Dense() { Group(30, 40); Radius(2.0, 2.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }	
+		Urban_Packed() { Group(30, 40); Radius(2.0, 2.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }	
+        Wild_Sparse() { Group(25, 35); Radius(2.0, 2.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }	
+		Wild_Moderate() { Group(25, 35); Radius(2.0, 2.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }	
+		Wild_Dense() { Group(30, 40); Radius(2.0, 2.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }	
+		Wild_Packed() { Group(30, 40); Radius(2.0, 2.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }	
+		CC_Density_Light() { Group(30, 40); Radius(2.0, 2.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }	
+		CC_Density_Heavy() { Group(35, 45); Radius(2.0, 2.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }	
+		CC_Benchmark() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); DistanceBetweenAlone(20.0); }	
+        Benchmark()  { Group(25, 35); Radius(2.0, 4.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+		HUB() { Group(25, 35); Radius(2.0, 2.0); DistanceBetween(2.0); }
+		OWA() { Group(25, 35); Radius(2.0, 2.0); DistanceBetween(2.0); }
+		Park() { Group(25, 35); Radius(2.0, 2.0); DistanceBetween(2.0); }
+		Easy() { Group(20, 30); Radius(2.0, 2.0); DistanceBetween(2.0); }
+		Medium() { Group(25, 35); Radius(2.0, 2.0); DistanceBetween(1.0); }
+		Hard() { Group(30, 40); Radius(2.0, 2.0); DistanceBetween(0.5); }	
+		VeryHard() { Group(35, 45); Radius(2.0, 2.0); DistanceBetween(0.5); }	
+		RunThrough() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Flooded_1() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Flooded_2() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Flooded_3() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+ 		Outpost() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		Industrial() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		CC_Medium() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		CC_Medium_Backyard() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+		CC_Hard() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(2.0); }	
+		Swamp() { Group(10, 10); Radius(2.0, 2.0); DistanceBetween(20.0); }	
+    }
+    
+    GroupsTagged(Night, "rooftop")
+    {
+        // override night grouping - virals on rooftops will be spawned as single units
+    }
+    GroupsTagged(Day, "dlc_ft_ind_range") { }
+    GroupsTagged(Night, "dlc_ft_ind_range") { }
+    GroupsTagged(Day, "dlc_ft_cc_range") { }
+    GroupsTagged(Night, "dlc_ft_cc_range") { }
+	
+    GroupsTagged(Day, "DLC2_Pavement_Easy")
+    {
+        DLC_FT_testing() { Group(1, 3); Radius(2, 3); DistanceBetween(1.0); }
+    }
+    GroupsTagged(Night, "DLC2_Pavement_Easy")
+    {
+        DLC_FT_testing() { Group(10, 30); Radius(2, 3); DistanceBetween(1.0); }
+    }
+    GroupsTagged(Day, "DLC2_Street_VeryHard")
+    {
+        CC_Density_Light() { Group(20, 30); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        CC_Density_Heavy() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+    }
+    GroupsTagged(Night, "DLC2_Street_VeryHard")
+    {
+        CC_Density_Light() { Group(25, 35); Radius(1.0, 1.5); DistanceBetween(0.5); }
+        CC_Density_Heavy() { Group(35, 45); Radius(1.0, 1.5); DistanceBetween(0.5); }
+    }
+    GroupsTagged(Day, "DLC2_Street_Hard")
+    {
+        Urban_Sparse() { Group(20, 30); Radius(2.0, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Moderate() { Group(20, 30); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Dense() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Urban_Packed() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Sparse() { Group(20, 30); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Moderate() { Group(20, 30); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Dense() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Packed() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+    }
+    GroupsTagged(Night, "DLC2_Street_Hard")
+    {
+        Urban_Sparse() { Group(25, 35); Radius(2.0, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Moderate() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Dense() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Urban_Packed() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Sparse() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Moderate() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Dense() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Packed() { Group(35, 45); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+    }
+    GroupsTagged(Day, "DLC2_Square_Hard")
+    {
+        Urban_Sparse() { Group(20, 30); Radius(2.0, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Moderate() { Group(20, 30); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Dense() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Urban_Packed() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Sparse() { Group(20, 30); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Moderate() { Group(20, 30); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Dense() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Packed() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+    }
+    GroupsTagged(Night, "DLC2_Square_Hard")
+    {
+        Urban_Sparse() { Group(25, 35); Radius(2.0, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Moderate() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Dense() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Urban_Packed() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Sparse() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Moderate() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Dense() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Packed() { Group(35, 45); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+    }
+	GroupsTagged(Day, "DLC2_Forest_Hard")
+    {
+        Urban_Sparse() { Group(20, 30); Radius(2.0, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Moderate() { Group(20, 30); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Dense() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Urban_Packed() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Sparse() { Group(20, 30); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Moderate() { Group(20, 30); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Dense() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Packed() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+    }
+    GroupsTagged(Night, "DLC2_Forest_Hard")
+    {
+        Urban_Sparse() { Group(25, 35); Radius(2.0, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Moderate() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Urban_Dense() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Urban_Packed() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Sparse() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Moderate() { Group(25, 35); Radius(1.5, 3.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); }
+        Wild_Dense() { Group(30, 40); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+        Wild_Packed() { Group(35, 45); Radius(1.5, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); }
+    }
+	
+	GroupsTagged(Day, "DLC2_UrbanSmall_Easy")         { Benchmark()    { Group(15, 25); Radius(3.0, 5.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	GroupsTagged(Day, "DLC2_UrbanMedium_Easy")         { Benchmark()    { Group(15, 25); Radius(2.0, 5.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	GroupsTagged(Day, "DLC2_UrbanLarge_Easy")         { Benchmark()    { Group(15, 25); Radius(4.0, 7.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	
+	GroupsTagged(Day, "DLC2_UrbanSmall_Medium")       { Benchmark()    { Group(20, 30); Radius(3.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "DLC2_UrbanMedium_Medium")       { Benchmark()    { Group(20, 30); Radius(4.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "DLC2_UrbanLarge_Medium")       { Benchmark()    { Group(20, 30); Radius(5.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	
+	GroupsTagged(Day, "DLC2_UrbanSmall_Hard")         { Benchmark()    { Group(25, 35); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5);} }
+	GroupsTagged(Day, "DLC2_UrbanMedium_Hard")         { Benchmark()    { Group(25, 35); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5);} }
+	GroupsTagged(Day, "DLC2_UrbanLarge_Hard")         { Benchmark()    { Group(25, 35); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5);} }
+	GroupsTagged(Day, "DLC2_UrbanSmall_VeryHard")     { Benchmark()    { Group(30, 40); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Day, "DLC2_UrbanMedium_VeryHard")     { Benchmark()    { Group(30, 40); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Day, "DLC2_UrbanLarge_VeryHard")     { Benchmark()    { Group(30, 40); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	
+	GroupsTagged(Day, "DLC2_WildSmall_Easy")         { Benchmark()    { Group(15, 25); Radius(3.0, 5.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	GroupsTagged(Day, "DLC2_WildMedium_Easy")         { Benchmark()    { Group(15, 25); Radius(2.0, 5.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	GroupsTagged(Day, "DLC2_WildLarge_Easy")         { Benchmark()    { Group(15, 25); Radius(5.0, 7.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	
+	GroupsTagged(Day, "DLC2_WildSmall_Medium")       { Benchmark()    { Group(20, 30); Radius(3.5, 5.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "DLC2_WildMedium_Medium")       { Benchmark()    { Group(20, 30); Radius(5.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "DLC2_WildLarge_Medium")       { Benchmark()    { Group(20, 30); Radius(5.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	
+	GroupsTagged(Day, "DLC2_WildSmall_Hard")         { Benchmark()    { Group(25, 35); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Day, "DLC2_WildMedium_Hard")         { Benchmark()    { Group(25, 35); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Day, "DLC2_WildLarge_Hard")         { Benchmark()    { Group(25, 35); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Day, "DLC2_WildSmall_VeryHard")     { Benchmark()    { Group(30, 40); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Day, "DLC2_WildMedium_VeryHard")     { Benchmark()    { Group(30, 40); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Day, "DLC2_WildLarge_VeryHard")     { Benchmark()    { Group(30, 40); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	
+	GroupsTagged(Night, "DLC2_UrbanSmall_Easy")         { Benchmark()    { Group(20, 30); Radius(3.5, 5.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	GroupsTagged(Night, "DLC2_UrbanMedium_Easy")         { Benchmark()    { Group(20, 30); Radius(4.0, 7.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	GroupsTagged(Night, "DLC2_UrbanLarge_Easy")         { Benchmark()    { Group(20, 30); Radius(4.0, 7.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	
+	GroupsTagged(Night, "DLC2_UrbanSmall_Medium")       { Benchmark()    { Group(25, 35); Radius(3.5, 5.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Night, "DLC2_UrbanMedium_Medium")       { Benchmark()    { Group(25, 35); Radius(5.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Night, "DLC2_UrbanLarge_Medium")       { Benchmark()    { Group(25, 35); Radius(5.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	
+	GroupsTagged(Night, "DLC2_UrbanSmall_Hard")         { Benchmark()    { Group(30, 40); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5);} }
+	GroupsTagged(Night, "DLC2_UrbanMedium_Hard")         { Benchmark()    { Group(30, 40); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5);} }
+	GroupsTagged(Night, "DLC2_UrbanLarge_Hard")         { Benchmark()    { Group(30, 40); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5);} }
+	GroupsTagged(Night, "DLC2_UrbanSmall_VeryHard")     { Benchmark()    { Group(35, 45); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Night, "DLC2_UrbanMedium_VeryHard")     { Benchmark()    { Group(35, 45); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Night, "DLC2_UrbanLarge_VeryHard")     { Benchmark()    { Group(35, 45); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	
+	GroupsTagged(Night, "DLC2_WildSmall_Easy")         { Benchmark()    { Group(20, 30); Radius(3.5, 5.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	GroupsTagged(Night, "DLC2_WildMedium_Easy")         { Benchmark()    { Group(20, 30); Radius(5.0, 7.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	GroupsTagged(Night, "DLC2_WildLarge_Easy")         { Benchmark()    { Group(20, 30); Radius(5.0, 7.0); DistanceBetween(2.0); DistanceBetweenAlone(2.0); } }
+	
+	GroupsTagged(Night, "DLC2_WildSmall_Medium")       { Benchmark()    { Group(25, 35); Radius(3.5, 5.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Night, "DLC2_WildMedium_Medium")       { Benchmark()    { Group(25, 35); Radius(5.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Night, "DLC2_WildLarge_Medium")       { Benchmark()    { Group(25, 35); Radius(5.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	
+	GroupsTagged(Night, "DLC2_WildSmall_Hard")         { Benchmark()    { Group(30, 40); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Night, "DLC2_WildMedium_Hard")         { Benchmark()    { Group(30, 40); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Night, "DLC2_WildLarge_Hard")         { Benchmark()    { Group(30, 40); Radius(3.0, 4.0); DistanceBetween(0.5);  DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Night, "DLC2_WildSmall_VeryHard")     { Benchmark()    { Group(35, 45); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Night, "DLC2_WildMedium_VeryHard")     { Benchmark()    { Group(35, 45); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Night, "DLC2_WildLarge_VeryHard")     { Benchmark()    { Group(35, 45); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	
+	GroupsTagged(Day, "DLC2_Street_Medium")         { Benchmark()    { Group(25, 35); Radius(3.0, 4.0); DistanceBetween(1.0);  DistanceBetweenAlone(1.0);} }
+	GroupsTagged(Night, "DLC2_Street_Medium")     { Benchmark()    { Group(30, 40); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	
+	GroupsTagged(Day, "Spitter")         { Benchmark()    { Group(3, 5); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Night, "Spitter")         { Benchmark()    { Group(5, 10); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	
+	GroupsTagged(Day, "Goon")         { Benchmark()    { Group(2, 4); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Night, "Goon")         { Benchmark()    { Group(4, 8); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "Demolisher")         { Benchmark()    { Group(1, 3); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Night, "Demolisher")         { Benchmark()    { Group(3, 6); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	
+	GroupsTagged(Day, "Suicider")         { Benchmark()    { Group(5, 10); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Night, "Suicider")         { Benchmark()    { Group(10, 20); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "Banshee")         { Benchmark()    { Group(3, 5); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(50.0); } }
+	GroupsTagged(Night, "Banshee")         { Benchmark()    { Group(5, 10); Radius(0.5, 1.0); DistanceBetween(1.0); DistanceBetweenAlone(50.0); } }
+	
+	GroupsTagged(Day, "DLC2_Roof_Easy")         { Benchmark()    { Group(10, 20); Radius(2.0, 5.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "DLC2_RoofMedium_Easy")         { Benchmark()    { Group(10, 20); Radius(2.0, 5.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "DLC2_RoofLarge_Easy")         { Benchmark()    { Group(10, 20); Radius(2.0, 5.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "DLC2_Roof_Medium")         { Benchmark()    { Group(15, 25); Radius(4.0, 6.0); DistanceBetween(1.0); DistanceBetweenAlone(1.0); } }
+	GroupsTagged(Day, "DLC2_Roof_Hard")         { Benchmark()    { Group(20, 30); Radius(2.5, 4.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	GroupsTagged(Day, "DLC2_Roof_VeryHard")         { Benchmark()    { Group(25, 35); Radius(2.0, 3.0); DistanceBetween(0.5); DistanceBetweenAlone(0.5); } }
+	
+	GroupsTagged(Night, "DLC2_Roof_Easy")         { Benchmark()    { Group(1, 1); Radius(2.0, 5.0); DistanceBetween(7.0); DistanceBetweenAlone(7.0); } }
+	GroupsTagged(Night, "DLC2_RoofMedium_Easy")         { Benchmark()    { Group(1, 1); Radius(4.0, 6.0); DistanceBetween(9.0); DistanceBetweenAlone(9.0); } }
+	GroupsTagged(Night, "DLC2_RoofLarge_Easy")         { Benchmark()    { Group(1, 1); Radius(4.0, 6.0); DistanceBetween(12.0); DistanceBetweenAlone(12.0); } }
+	GroupsTagged(Night, "DLC2_Roof_Medium")         { Benchmark()    { Group(1, 1); Radius(4.0, 6.0); DistanceBetween(8.0); DistanceBetweenAlone(8.0); } }
+	GroupsTagged(Night, "DLC2_Roof_Hard")         { Benchmark()    { Group(1, 1); Radius(2.5, 4.0); DistanceBetween(6.0); DistanceBetweenAlone(6.0); } }
+	GroupsTagged(Night, "DLC2_Roof_VeryHard")         { Benchmark()    { Group(1, 1); Radius(2.0, 3.0); DistanceBetween(4.0); DistanceBetweenAlone(4.0); } }
+}

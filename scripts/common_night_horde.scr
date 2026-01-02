@@ -1,0 +1,50 @@
+sub main()
+{
+    NightHorde()
+    {
+		// MODIFIED: Horde is much larger from the start.
+		DefaultRadius(40.0);
+		// MODIFIED: Horde can grow to cover a massive area.
+		MaxRadius(150.0);		
+		// MODIFIED: Horde grows to maximum size almost instantly.
+		TimeToReachMaxRadius(2.0);
+		// MODIFIED: Horde persists for much longer after you leave it.
+		TimeOutsideHordeToDisable(60.0);
+		// MODIFIED: You must be much further away to escape the horde's influence.
+		DistToDisableNightHorde(100.0);
+		
+		PlayerDistanceToChangeSpawnPos(10.0);
+		
+		VolatilesChaseMaxDistance(20.0);
+		// MODIFIED: CRITICAL CHANGE. Up to 25 Volatiles can now actively chase you at once.
+		VolatilesChaseMaxNumber(25);
+		
+		FogBlendDistance(5.0);
+		BehaviourWander()
+		{
+			// MODIFIED: Horde wanders over a much larger area, making it more unpredictable.
+			Range()
+			{
+				Value(0, 80.0);
+				Value(1, 210.0);
+				Value(2, 300.0);
+			}
+			
+			// MODIFIED: Horde moves much faster even when just wandering.
+			Speed()
+			{
+				Value(0, 3.0);
+				Value(1, 6.0);				
+				Value(2, 9.0);
+			}
+		}
+		
+		BehaviourChase()
+		{
+			// MODIFIED: Horde chases much faster than the player can sprint, making escape on foot nearly impossible.
+			MaxSpeed(8.0);
+			MinSpeed(5.0, 15.0);
+			//  first is value of speed, second is distance that this speed is reached			
+		}
+    }
+}

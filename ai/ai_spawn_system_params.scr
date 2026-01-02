@@ -1,0 +1,125 @@
+sub AISpawnSystemGlobalParams()
+{
+    // MODIFIED: Global AI cap raised to an extreme number.
+    Param("MaxSpawnedAI", "2500");
+    // MODIFIED: Increased limit for zombies in normally impassable areas.
+    Param("MaxSpawnedAIImpassableLimit", "300");
+    // MODIFIED: Massively increased spawn rate per frame for instant hordes.
+    Param("MaxSpawnedAIPerFrame", "20");
+    Param("MaxSpawnedAINotFromCasheWithinMaxSpawnedAIPerFrameLimit", "10");
+    Param("MaxDespawnedAIPerFrameNotToCache", "5");
+    Param("MaxDespawnedAIPerFrameToCache", "15");
+    // MODIFIED: Increased cache size to support the new global AI cap.
+    Param("MaxSizeOfAICache", "3000");
+    Param("ClearCasheAfterConditionCount", "3");
+    Param("DisplayMorphedAIForSpawnRequestsAwaitingInQueue", "true");
+    Param("CacheClearConditionCheckIntervalSeconds", "30.0");
+    Param("CacheMissRatioLimit", "0.8");
+    Param("SpawnCooldownAfterRestartWorldState", "10.0");
+}
+
+sub SpawnSourceParamsElements()
+{
+    SpawnSourceParams("Debug")
+    {
+        Limit("250");
+        AllowSpawnOverLocalLimit("true");
+        AllowSpawnOverGlobalLimit("true");
+        AllowSpawnOverCustomLimit("true");
+        MaxSpawnDelaySec("1");
+    }
+    
+    SpawnSourceParams("Dialog")
+    {
+        Limit("125");
+        AllowSpawnOverLocalLimit("true");
+        AllowSpawnOverGlobalLimit("true");
+        AllowSpawnOverCustomLimit("true");
+        MaxSpawnDelaySec("0.5");
+    }
+    
+    SpawnSourceParams("AIProxy")
+    {
+        // MODIFIED: Drastically increased to prevent this system from being a bottleneck.
+        Limit("2250");
+        AllowSpawnOverLocalLimit("true");
+        AllowSpawnOverGlobalLimit("true");
+        AllowSpawnOverCustomLimit("true");
+        MaxSpawnDelaySec("1");
+    }
+    
+    SpawnSourceParams("StorySpawner")
+    {
+        Limit("150");
+        AllowSpawnOverLocalLimit("true");
+        AllowSpawnOverGlobalLimit("true");
+        AllowSpawnOverCustomLimit("true");
+        MaxSpawnDelaySec("1");
+    }
+    
+    SpawnSourceParams("Chase")
+    {
+        // MODIFIED: Massively increased to make pursuits terrifyingly large.
+        Limit("250");
+        AllowSpawnOverLocalLimit("false");
+        AllowSpawnOverGlobalLimit("true");
+        AllowSpawnOverCustomLimit("true");
+        MaxSpawnDelaySec("0.5");
+    }
+    
+    SpawnSourceParams("Agenda")
+    {
+        Limit("150");
+        AllowSpawnOverLocalLimit("true");
+        MaxSpawnDelaySec("2");
+    }
+
+    SpawnSourceParams("Spawner")
+    {
+        // MODIFIED: Drastically increased to prevent this system from being a bottleneck.
+        Limit("2250");
+        AllowSpawnOverLocalLimit("true");
+        MaxSpawnDelaySec("1");
+    }
+
+    SpawnSourceParams("DynamicSpawner")
+    {
+        // MODIFIED: CRITICAL CHANGE. This is the main spawner for the open world. Limit raised to near the global cap.
+        Limit("2250");
+        AllowSpawnOverLocalLimit("true");
+        MaxSpawnDelaySec("2");
+    }
+    SpawnSourceParams("Challenge")
+    {
+        Limit("50");
+        AllowSpawnOverLocalLimit("true");
+        MaxSpawnDelaySec("1");
+    }
+    SpawnSourceParams("GameplayForced")
+    {
+        Limit("50");
+        AllowSpawnOverLocalLimit("true");
+        AllowSpawnOverGlobalLimit("true");
+        AllowSpawnOverCustomLimit("true");
+        MaxSpawnDelaySec("0.5");
+    }
+}
+
+sub SpawnSourceParams()
+{
+    use SpawnSourceParamsElements();
+}
+
+sub CustomPool()
+{
+    CustomPool("DarkzoneNight")
+    {
+        // MODIFIED: CRITICAL CHANGE. Removes the low cap on Dark Zone zombies at night.
+        Limit("1000");
+    }
+    CustomPool("DarkzoneDay")
+    {
+        // MODIFIED: CRITICAL CHANGE. Removes the low cap on Dark Zone zombies during the day.
+        Limit("1000");
+    }
+}

@@ -1,0 +1,229 @@
+import "StatsStuff.scr" 
+
+sub main() 
+{   
+	Stat("Award")
+    {
+        Name("PusruitLevelInc");
+        ChallengeId(1000);
+        Hidden(true);
+        
+		Event("Evn_Pursuit")
+        {		
+			PursuitEvent("PursuitLevelAdd");
+			MinPursuitLevel(2);
+        }
+    }
+
+	Stat("Award")
+    {
+        Name("PusruitLevelDec");
+        ChallengeId(1001);
+        Hidden(true);
+		
+        Event("Evn_Pursuit")
+        {
+			PursuitEvent("PursuitLevelDec");
+        }
+    }
+		
+	Stat("Award")
+    {
+        Name("PusruitLevelEnd");
+        ChallengeId(1002);
+        Hidden(true);
+        
+		Event("Evn_Pursuit")
+        {
+			PursuitEvent("PursuitEnd");
+        }
+    }
+	
+	Stat("Award")
+    {
+        Name("PusruitLevelStart");
+        ChallengeId(1003);
+        Hidden(true);
+		
+        Event("Evn_Pursuit")
+        {
+			PursuitEvent("PursuitStart");
+        }
+    }
+	
+	Stat("Award")
+    {
+        Name("PursuitDeath");
+        ChallengeId(1004);
+        Hidden(true);
+        
+		Event("Evn_Death")
+        {			
+        }
+    }
+	
+	Stat("Award")
+    {
+        Name("PBreakerActivated");
+        ChallengeId(1005);
+        Hidden(true);
+        
+		Event("Evn_PBreakerActivated")
+        {			
+        }
+    }
+	
+	Stat("Award")
+    {
+        Name("NightSurviveTime");
+        ChallengeId(1006);
+        Hidden(true);
+        
+		Event("Evn_GameDeltaTimePassed")
+        {
+			AtNight();			
+			OutsideSafeZone();
+			// MODIFIED: Survival XP now awarded every second instead of every minute.
+			AfterTime(1000);
+        }
+    }	
+			
+	
+	Stat("NightAward")
+	{
+		Name("PBreakerActivation");
+		// MODIFIED: Extreme XP bonus.
+		BaseExperience(10000);		
+		DisplayMsg("&Hud_BreakerActivated&");
+		Disabled();
+		
+		Event("Evn_PBreakerActivated")
+		{
+			Enables();
+		}
+
+		
+		Event("Evn_PBreakerActivated")
+		{
+			OnDeactivation();
+		}
+		
+		Event("Evn_PBreakerActivated")
+		{
+			OnDeactivation();
+			Disables();
+		}
+	}
+	
+	
+	Stat("NightAward")
+	{
+		Name("NightConstant");
+		// MODIFIED: Extreme XP bonus.
+		BaseExperience(3000);
+		OnlyAtNight();
+		OutsideSafeZone();
+		
+		Event("Evn_GameDeltaTimePassed")
+		{
+			AtNight();
+			OutOfPursuit();
+			// MODIFIED: XP awarded every half-second instead of every 10 seconds.
+			AfterTime(500);
+		}
+	}
+	
+	
+	Stat("NightAward")
+	{
+		Name("NightConstantPursuit");
+		// MODIFIED: Extreme XP bonus.
+		BaseExperience(300);
+		OnlyAtNight();
+		OutsideSafeZone();
+		
+		Event("Evn_GameDeltaTimePassed")
+		{
+			AtNight();
+			InPursuit();
+			// MODIFIED: Pursuit XP awarded every 0.1 seconds instead of every second.
+			AfterTime(100);
+		}
+	}
+	
+	
+	Stat("NightAward")
+	{
+		Name("NightProgressMul");
+		OnlyAtNight();		
+		
+		Event("Evn_Challenge")
+        {
+            IncreaseMul();
+			// MODIFIED: Multiplier increased from 0.25 (25%) to 25.0 (2500%).
+            MulValue(25.0);
+            ChallengeName("NightSurviveTime");
+        }
+	}
+	
+	
+	Stat("NightAward")
+	{
+		Name("NightKill");
+		// MODIFIED: Extreme XP bonus.
+		BaseExperience(30000);
+		OnlyAtNight();
+		OutsideSafeZone();
+		DisplayMsg("&Hud_NightKill&");
+		
+		Event("Evn_Kill")
+		{
+			AtNight();
+			LocalPlayerDamager();
+			Victim("infected.viral"); //	Victim("Infected;Suicider;Berserker;Butcher;Corrupter");
+		}
+	}
+	
+	Stat("NightAward")
+	{
+		Name("PursuitStart");
+		// MODIFIED: Extreme XP bonus.
+		BaseExperience(5000);
+		MessageType("FightingGroupsSuccess");
+		DisplayMsg("&Hud_PursuitStart&");
+		
+		Event("Evn_Challenge")
+        {
+            ChallengeName("PusruitLevelStart");
+        }
+	}
+	
+	Stat("NightAward")
+	{
+		Name("PursuitInc");
+		// MODIFIED: Extreme XP bonus.
+		BaseExperience(2000);
+		MessageType("FightingGroupsSuccess");
+		DisplayMsg("&Hud_PursuitIncrease&");
+		
+		Event("Evn_Challenge")
+        {
+            ChallengeName("PusruitLevelInc");
+        }
+	}
+	
+	
+	Stat("NightAward")
+	{
+		Name("PursuitEvaded");
+		// MODIFIED: Extreme XP bonus.
+		BaseExperience(7000);
+		MessageType("FightingGroupsSuccess");
+		DisplayMsg("&Hud_PursuitEvaded&");
+		
+		Event("Evn_Challenge")
+        {
+            ChallengeName("PusruitLevelEnd");
+        }
+	}
+}

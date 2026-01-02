@@ -1,0 +1,22 @@
+import "common_dynamic_spawn_logic_region_params.def"
+
+sub main()
+{
+    use CommonParams();
+    
+    CoDynamicSpawnLogicRegionParams("REG_IN")
+    {
+        // MODIFIED: Massively increased the base crowd range for this region.
+        BaseMaxAICrowdRange("300");
+        // MODIFIED: Widened the altitude range for crowd adjustments.
+        MinAltitudeToIncreaseAICrowdRange("3");
+        MaxAltitudeToIncreaseAICrowdRange("200");
+        // MODIFIED: Massively increased the maximum possible crowd range when at altitude.
+        MaxAICrowdRangeForAltitudeBasedIncrementation("400");
+        // MODIFIED: Performance-saving feature effectively disabled by requiring extreme height.
+        MetersAboveGroundToDecreaseCrowdRangeByAIsCount("500");
+        // MODIFIED: Performance-saving feature effectively disabled by requiring an impossible number of AI.
+        MinAIsCountToDecreaseCrowdRange("2000");
+        MaxAIsCountToDecreaseCrowdRange("4000");
+    }
+}

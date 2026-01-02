@@ -1,0 +1,128 @@
+sub main()
+{
+	EffectFloat("HealthState", "f_game_player_low_health", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 2.0)
+	EffectFloat("Health", "f_game_player_blood_health_state", 0.0, 0.0, 0.0); // AlteredBeast - was (1.0, 0.0, 1.0)
+	EffectFloat("HealthOpacity", "f_game_player_blood_hit_on", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	
+    EffectFloat("DeathEffect", "f_game_player_blood_eye", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 2.0)
+    EffectFloat("ZoneDifficulty1", "f_difficulty_level_1", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+    EffectFloat("ZoneDifficulty2", "f_difficulty_level_2", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+    EffectFloat("ZoneDifficulty3", "f_difficulty_level_3", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+
+	EffectInt("BloodHitNum", "i_game_player_blood_hit", 0, 0);
+	EffectFloat("BloodHitClear", "f_game_player_blood_hit_clear", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("BloodHitStrength", "f_game_player_blood_hit_strength", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("BloodHitScale", "f_game_player_blood_hit_scale", 0.0, 0.0, 0.0); // AlteredBeast - was (1.0, 0.05, 5.0)
+	EffectFloat("BloodHitPos_X", "f_game_player_blood_hit_pos_x");
+	EffectFloat("BloodHitPos_Z", "f_game_player_blood_hit_pos_z");
+	EffectInt("BlokehHitCounter", "i_game_enemy_hit", 0, 0);
+
+	EffectFloat("Explosion", "f_game_player_explosion", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("HeartBeat", "f_game_player_blood_heart_beat", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)    
+	EffectFloat("Drunk", "f_drunk", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+
+	EffectFloat("Toxic", "f_game_player_state_poisoned",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("Infection", "f_game_player_infection",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("InfectionFury", "f_game_player_fury",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("InfectionFuryDLC", "f_game_player_fury_dlc",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("InfectionFuryDLCReady", "f_game_player_fury_dlc_ready",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("InfectionFuryDLCReadyState", "f_game_player_fury_dlc_ready_state",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("InfectionFuryDLCPulse", "f_game_player_fury_dlc_pulse",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("InfectionFuryDLCExhausted", "f_game_player_fury_dlc_exhausted",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("InfectionFuryDLCOvershoot", "f_game_player_fury_dlc_overshoot",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("FuryRopeHook", "f_game_player_fury_dlc_grappling_hook",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("FuryWindmill", "f_game_player_fury_dlc_windmill",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("FurySprint", "f_game_player_fury_dlc_sprint",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("FuryBattelingRam", "f_game_player_fury_dlc_batteling_ram",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	
+	EffectFloat("CameraFlash", "f_game_player_flash",0.0,0.0, 1.0);
+	EffectFloat("CameraMotionBlur", "f_prv_lrp",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("CameraMotionBlurCopy", "f_prv_copy", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+    EffectFloat("FlashlightPPSway","f_flashlight_pp_sway", 0.0, 0.0, 0.0); // AlteredBeast - was (1.0, 0.0, 1.0)
+
+	EffectFloat("UnderWater", "f_underwater_bubbles_amount",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("UnderWaterBubbles", "f_underwater_bubbles_opacity" ,0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("EyeBlinkClosure", "f_game_player_fatigue" ,0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)   
+	EffectFloat("WaterSurfaceHeight", "f_underwater_surface_level",-1.0);
+
+	EffectFloat("Scream", "f_game_player_screamer",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("ChemicalOn", "f_contamination_pp_on", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("ChemicalLevel", "f_contamination_state", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 4.0)
+	EffectFloat("NightVision", "f_game_player_night_vision", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("Stealth", "f_game_player_state_stealth", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+
+	EffectFloat("DofFarPower", "f_dof_far", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("DofFarMinDistance", "f_dof_far_min", 0.0, 0.0);
+	EffectFloat("DofFarMaxDistance", "f_dof_far_max", 1.0, 0.0);
+	EffectFloat("SpeedBoost", "f_game_player_boost", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+
+	EffectVector("CamDir_WS", "v_camera_dir_ws", [0.0,0.0,0.0], [-1.0,-1.0,-1.0], [1.0,1.0,1.0]);
+	EffectVector("CamPos_WS", "v_camera_pos_ws");
+
+	EffectFloat("Camouflage", "f_game_player_state_camouflage", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 2.0)
+	EffectFloat("AnomalyGear", "f_gear_pp_0", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("SunglassesGearDark", "f_filter_glasses_0", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("SunglassesGearDarkGradient", "f_filter_glasses_1", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("SunglassesGearBlue", "f_filter_glasses_2", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("SunglassesGearOrange", "f_filter_glasses_3", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+
+	EffectFloat("NightmareDifficulty", "f_difficulty_nightmare", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("Flashbang", "f_game_player_flashbang", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("FOVBarrelDistorition", "f_barrel_lens_distort", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("SurvivorSense", "f_highlight_1st_opacity", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+
+	EffectVector4("Burnout_0", "v_burnouts_paint_brush_0");
+	EffectVector4("Burnout_1", "v_burnouts_paint_brush_1");
+	EffectVector4("Burnout_2", "v_burnouts_paint_brush_2");
+	EffectVector4("Burnout_3", "v_burnouts_paint_brush_3");
+	EffectFloat("MotionVectorMasking", "f_mv_masking_on", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("MotionSicknessReduction", "f_motion_sickness_reduction", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+
+    EffectFloat("Hunger", "f_game_player_state_starving", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+}
+
+sub FPPCamera()
+{
+	use main();
+	
+	EffectFloat("KnockDown", "f_game_player_state_dazed", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("Sprint", "f_game_player_sprint", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("SprintX", "f_game_player_sprint_x", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, -1.0, 1.0)
+	EffectFloat("SprintY", "f_game_player_sprint_y", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, -1.0, 1.0)
+
+	EffectFloat("DialogNear", "f_game_dialog_near", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("DialogNearMin", "f_game_dialog_near_min", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 50.0)
+	EffectFloat("DialogNearMax", "f_game_dialog_near_max", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 50.0)
+	EffectFloat("DialogFar", "f_game_dialog_far", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("DialogFarMin", "f_game_dialog_far_min", 0.0, 0.0, 0.0); // AlteredBeast - was (10000.0, 0.0, 10000.0)
+	EffectFloat("DialogFarMax", "f_game_dialog_far_max", 0.0, 0.0, 0.0); // AlteredBeast - was (10000.0, 0.0, 10000.0)
+	
+	EffectFloat("Aim", "f_game_player_aim",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+	EffectFloat("AimFar", "f_game_player_aim_far",0.0, 0.0, 0.0); // AlteredBeast - was (100.0, 0.01, 10000.0)
+	EffectFloat("AimNear", "f_game_player_aim_near",0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 10000.0)
+	EffectFloat("AimNearMax", "f_game_player_aim_near_max", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 10000.0)
+	EffectFloat("AimNearMin", "f_game_player_aim_near_min", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 10000.0)
+	
+	EffectFloat("AntiWallScale", "f_fpp_scale", 0.0, 0.0, 0.0); // AlteredBeast - was (1.0, 0.0001, 1.0)
+
+	EffectFloat("ThrowMarker_Opacity", "f_throw_marker", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)    
+	EffectFloat("ThrowMarker_Amount", "f_throw_marker_amount", 0.0, 0.0);
+	EffectFloat("ThrowMarker_UpSpeed", "f_throw_marker_up", 0.0, 0.0);
+	EffectFloat("ThrowMarker_DownSpeed", "f_throw_marker_down", 0.0, 0.0, 0.0); // AlteredBeast - was (-9.81, -1000, 1000)
+	EffectFloat("ThrowMarker_ForwardSpeed", "f_throw_marker_forward", 0.0, 0.0);
+	EffectFloat("ThrowMarker_Offset_X", "f_throw_marker_offset_x", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, -1.0, 1.0)
+	EffectFloat("ThrowMarker_Offset_Y", "f_throw_marker_offset_y", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, -1.0, 1.0)        
+	EffectFloat("ThrowMarker_Offset_Z", "f_throw_marker_offset_z", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, -1.0, 1.0)
+	EffectVector("ThrowMarker_Dir", "v_throw_marker_dir");
+	EffectVector("ThrowMarker_StartPos", "v_throw_marker_start");
+
+	EffectFloat("PowerShotBlur", "f_game_player_powershot_blur", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, 0.0, 1.0)
+
+	EffectFloat("FlashlightPPOffsetSourceX", "f_flashlight_pp_offset_source_x", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, -100.0, 100.0)
+	EffectFloat("FlashlightPPOffsetSourceY", "f_flashlight_pp_offset_source_y", 0.0, 0.0, 0.0); // AlteredBeast - was (0.0, -100.0, 100.0)
+}
+
+sub CarCamera()
+{
+	use main();
+}

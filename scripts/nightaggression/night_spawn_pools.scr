@@ -1,0 +1,304 @@
+!include("night_spawn_presets.scr")
+!include("btz_spawn.scr")
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////
+//NIGHT NOISE
+// MODIFIED: Intensity of night noise events massively increased, wait times removed.
+	IntensityCurve("night_noise_easy")
+	{    
+		Event(1)
+		MaxProgressCondition(3)
+		UseCondition("Night")
+		ConditionNightAggrLvl(0)
+		UseCondition("InfectedsSpawn;PlayerZombie_NotExist")
+        DisallowedMaps("old_town_outposts_radio;old_town_outposts;old_town_outposts_museum;Sewers_Stadium")
+		PoolType("night_noise")
+		IntensityKey(1, 500)
+		Wait(5)
+		IntensityKey(1, 0)
+		Wait(10)
+	}
+
+	IntensityCurve("night_noise_med")
+	{    
+		Event(1)
+		MinProgressCondition(3)
+		UseCondition("Night")
+		ConditionNightAggrLvl(0)
+		UseCondition("InfectedsSpawn;PlayerZombie_NotExist")
+        DisallowedMaps("old_town_outposts_radio;old_town_outposts;old_town_outposts_museum;Sewers_Stadium")
+		PoolType("night_noise")
+		IntensityKey(1, 800)
+		Wait(5)
+		IntensityKey(1, 0)
+		Wait(10)
+	}
+
+
+	IntensityCurve("night_noise_hard")
+	{    
+		Event(1)
+		MinProgressCondition(8)
+		UseCondition("Night")
+		ConditionNightAggrLvl(0)
+		UseCondition("InfectedsSpawn;PlayerZombie_NotExist")
+        DisallowedMaps("old_town_outposts_radio;old_town_outposts;old_town_outposts_museum;Sewers_Stadium")
+		PoolType("night_noise")
+		IntensityKey(1, 1200)
+		Wait(5)
+		IntensityKey(1, 0)
+		Wait(10)
+	}
+
+
+    Pool("Night_Noise")
+    {
+        BalancedNumberOfZombies(0)
+        Type("night_noise")
+        // MODIFIED: Increased weights to ensure a massive response.
+		Preset("Night_Walker, 100;Night_Walker_Init, 100;Night_Walker_Nav, 100;")
+    }
+
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////
+//BEGIN
+    Pool("Night_Aggresion_Level_0_Easy")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("old_town_outposts_radio;old_town_outposts;old_town_outposts_museum;Sewers_Stadium")
+  
+        MaxProgressCondition(4)
+        BalancedNumberOfZombies(0)
+        Type("night")
+        ConditionNightAggrLvl(0)
+        // MODIFIED: Denser patrols.
+        Preset("Volatile_Patrol_Easy, 200;")
+		MaxNoZombiesInPursuit(0)
+    }
+
+    // MODIFIED: All Night Aggression Levels now spawn EXTREME numbers of zombies.
+    Pool("Night_Aggresion_Level_1_Easy")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("Sewers;Old_Town")
+        MaxProgressCondition(4)
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(1)
+        Type("night")
+
+		NoZombiesByPresets("Volatile, 65;Volatile_Nav, 35;Volatile_Patrol_Easy, 1;", 10, 15)
+        NoZombiesByPresets("Night_Walker, 80;Night_Walker_Init, 20", 20, 30)
+		MaxNoZombiesInPursuit(40)
+    }
+
+    Pool("Night_Aggresion_Level_2_Easy")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("Sewers;Old_Town")
+        MaxProgressCondition(4)
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(2)
+        Type("night")
+
+        NoZombiesByPresets("Volatile, 65;Volatile_Nav, 35;Volatile_Patrol_Easy, 1;", 15, 20)
+        NoZombiesByPresets("Night_Walker, 80;Night_Walker_Init, 20", 30, 45)
+		MaxNoZombiesInPursuit(60)
+    }
+
+    Pool("Night_Aggresion_Level_3_Easy")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("Sewers;Old_Town")
+        MaxProgressCondition(4)
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(3)
+        Type("night")
+
+        NoZombiesByPresets("Volatile, 65;Volatile_Nav, 35;Volatile_Patrol_Easy, 1;", 20, 25)
+        NoZombiesByPresets("Night_Walker, 80;Night_Walker_Init, 20", 40, 60)
+        
+		MaxNoZombiesInPursuit(80)
+    }
+
+  
+    Pool("Night_Aggresion_Level_4_Easy")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("Sewers;Old_Town")
+        MaxProgressCondition(4)
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(4)
+        Type("night")
+
+        NoZombiesByPresets("Volatile, 65;Volatile_Nav, 35;Volatile_Patrol_Easy, 1;", 25, 35)
+        NoZombiesByPresets("Night_Walker, 80;Night_Walker_Init, 20", 50, 75)
+        NoZombiesByPresets("Night_Suicider_Bomber, 100", 10, 20)
+
+		MaxNoZombiesInPursuit(120)
+    }
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////
+//SLUMS
+	Pool("Night_Aggresion_Level_0")
+    {
+  
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("Sewers;Old_Town")
+        MinProgressCondition(4)
+        BalancedNumberOfZombies(0)
+        Type("night")
+        ConditionNightAggrLvl(0)
+        // MODIFIED: Denser patrols.
+        Preset("Volatile_Patrol, 100;Volatile_Patrol_Super, 100;")
+		MaxNoZombiesInPursuit(0)
+    }
+
+    Pool("Night_Aggresion_Level_1")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("Sewers;Old_Town")
+        MinProgressCondition(4)
+        
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(1)
+        Type("night")
+
+		NoZombiesByPresets("Volatile_Hard, 35;Volatile_Pit_Hard, 30;Volatile, 65;Volatile_Nav, 35;Volatile_Patrol, 1;Volatile_Patrol_Super, 1;", 15, 20)
+        NoZombiesByPresets("Night_Walker, 80;Night_Walker_Init, 20", 30, 45)
+
+		MaxNoZombiesInPursuit(60)
+    }
+
+    Pool("Night_Aggresion_Level_2")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("Sewers;Old_Town")
+        MinProgressCondition(4)
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(2)
+        Type("night")
+
+    
+        NoZombiesByPresets("Volatile_Hard, 35;Volatile_Pit_Hard, 30;Volatile, 65;Volatile_Nav, 35;Volatile_Patrol, 1;Volatile_Patrol_Super, 1;", 20, 30)
+        NoZombiesByPresets("Night_Walker, 80;Night_Walker_Init, 20", 40, 60)
+
+		MaxNoZombiesInPursuit(90)
+    }
+
+    Pool("Night_Aggresion_Level_3")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("Sewers;Old_Town")
+        MinProgressCondition(4)
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(3)
+        Type("night")
+
+        NoZombiesByPresets("Volatile_Hard, 35;Volatile_Pit_Hard, 30;Volatile, 65;Volatile_Nav, 35;Volatile_Patrol, 1;Volatile_Patrol_Super, 1;", 30, 40)
+        NoZombiesByPresets("Night_Walker, 80;Night_Walker_Init, 20", 50, 75)
+        
+		MaxNoZombiesInPursuit(120)
+    }
+
+    Pool("Night_Aggresion_Level_4")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        DisallowedMaps("Sewers;Old_Town")
+        MinProgressCondition(4)
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(4)
+        Type("night")
+
+        NoZombiesByPresets("Volatile_Hard, 35;Volatile_Pit_Hard, 30;Volatile, 65;Volatile_Nav, 35;Volatile_Patrol, 1;Volatile_Patrol_Super, 1;", 40, 60)
+        NoZombiesByPresets("Night_Walker, 80;Night_Walker_Init, 20", 60, 90)
+        NoZombiesByPresets("Night_Suicider_Bomber, 100", 20, 30)
+
+		MaxNoZombiesInPursuit(180)
+    }
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////
+//OLD_TOWN
+    Pool("Night_Aggresion_Level_0")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        AllowedMaps("Old_Town")        
+        BalancedNumberOfZombies(0)
+        Type("night")
+        ConditionNightAggrLvl(0)
+        // MODIFIED: Denser patrols.
+        Preset("Volatile_Patrol_OT, 100;Volatile_Patrol_Super, 100;")
+		MaxNoZombiesInPursuit(0)
+    }
+
+    Pool("Night_Aggresion_Level_1")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        AllowedMaps("Old_Town")        
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(1)
+        Type("night")
+
+		NoZombiesByPresets("Volatile_Hard, 25;Volatile_Pit_Hard, 70;Volatile_Pit, 20;Volatile_Nav, 5;Volatile_Patrol_OT, 1;", 20, 30)
+        NoZombiesByPresets("Night_Walker, 30;Night_Walker_Init, 70", 40, 60)
+
+		MaxNoZombiesInPursuit(80)
+    }
+
+    Pool("Night_Aggresion_Level_2")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        AllowedMaps("Old_Town")    
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(2)
+        Type("night")
+
+        NoZombiesByPresets("Volatile_Hard, 25;Volatile_Pit_Hard, 70;Volatile_Pit, 20;Volatile_Nav, 5;Volatile_Patrol_OT, 1;", 30, 45)
+        NoZombiesByPresets("Night_Walker, 30;Night_Walker_Init, 70", 50, 75)
+
+		MaxNoZombiesInPursuit(120)
+    }
+
+    Pool("Night_Aggresion_Level_3")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        AllowedMaps("Old_Town")        
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(3)
+        Type("night")
+
+        NoZombiesByPresets("Volatile_Hard, 25;Volatile_Pit_Hard, 70;Volatile_Pit, 20;Volatile_Nav, 5;Volatile_Patrol_OT, 1;", 40, 60)
+        NoZombiesByPresets("Night_Walker, 30;Night_Walker_Init, 70", 60, 90)
+
+		MaxNoZombiesInPursuit(160)
+    }
+
+    Pool("Night_Aggresion_Level_4")
+    {
+        UseCondition("Night;PlayerZombie_NotExist")
+        AllowedMaps("Old_Town")        
+        BalancedNumberOfZombies(1)
+        ConditionNightAggrLvl(4)
+        Type("night")
+
+        NoZombiesByPresets("Volatile_Hard, 25;Volatile_Pit_Hard, 70;Volatile_Pit, 20;Volatile_Nav, 5;Volatile_Patrol_OT, 1;", 50, 75)
+        NoZombiesByPresets("Night_Walker, 30;Night_Walker_Init, 70", 80, 120)
+        NoZombiesByPresets("Night_Suicider_Bomber, 100", 25, 40)
+
+		MaxNoZombiesInPursuit(250)
+    }
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+//// PRIME
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    Pool("Volatile_Prime_Gouards")
+    {
+        Type("night_prime_gouards")
+        BalancedNumberOfZombies(1)
+        // MODIFIED: The guards are now an army.
+		NoZombiesByPresets("Volatile_PrimeGuard, 65", 25, 30)
+		DisallowedMaps("old_town_outposts_radio;old_town_outposts;old_town_outposts_museum;Sewers_Stadium")
+    }
+}
